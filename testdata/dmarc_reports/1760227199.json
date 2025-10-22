@@ -1,0 +1,50 @@
+{
+    "domain": "my.domain",
+    "policy": "reject",
+    "sub_policy": "reject",
+    "adkim": "s",
+    "aspf": "s",
+    "pct": 100,
+    "org_name": "google.com",
+    "total_records": 8,
+    "total_messages": 67,
+    "total_both": 8,
+    "total_spf": 50,
+    "total_forwarded": 9,
+    "records": [
+      {
+        "source_ip": "3.232.215.110",
+        "count": 3,
+        "disposition": "none",
+        "dkim_result": "pass",
+        "spf_result": "pass",
+        "header_from_result": "alpha.my.domain",
+        "auth_results": {
+          "dkim": [
+            {"domain": "alpha.my.domain", "selector": "default1", "result": "pass"}
+          ],
+          "spf": [
+            {"domain": "alpha.my.domain", "result": "pass"}
+          ]
+        }
+      },
+      {
+        "source_ip": "2a01:111:f403:d909::",
+        "count": 4,
+        "disposition": "quarantine",
+        "dkim_result": "fail",
+        "spf_result": "fail",
+        "header_from_result": "eta.my.domain",
+        "reasons": [
+          {"type": "forwarded", "comment": "looks forwarded, downgrade to quarantine with phishing warning"}
+        ],
+        "auth_results": {
+          "dkim": [
+            {"domain": "gowustl.onmicrosoft.com", "selector": "selector1-gowustl-onmicrosoft-com", "result": "fail"}
+          ]
+        }
+      }
+    ],
+    "errors": []
+  }
+  
